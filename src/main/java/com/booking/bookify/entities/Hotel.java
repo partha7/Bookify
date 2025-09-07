@@ -42,4 +42,7 @@ public class Hotel {
 
     @Column(nullable = false)
     private Boolean status;
+
+    @OneToMany(mappedBy = "hotel")
+    private List<Room> rooms;
 }
