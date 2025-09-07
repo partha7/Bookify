@@ -10,15 +10,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequiredArgsConstructor
-@RequestMapping("/admin/hotels/{hotelId}")
+@RequestMapping("/admin/hotels/{hotelId}/rooms")
 public class RoomController {
 
     private final RoomService roomService;
 
-    @PostMapping("/rooms}")
-    public ResponseEntity<RoomDto> createRoom(@PathVariable Long hotelId, RoomDto roomDto) {
+    @PostMapping
+    public ResponseEntity<RoomDto> createRoom(@PathVariable Long hotelId, @RequestBody RoomDto roomDto) {
         RoomDto room = roomService.createRoom(hotelId, roomDto);
         return new ResponseEntity<>(room, HttpStatus.CREATED);
     }

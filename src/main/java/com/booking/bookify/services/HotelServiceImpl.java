@@ -4,6 +4,7 @@ import com.booking.bookify.dtos.HotelDto;
 import com.booking.bookify.entities.Hotel;
 import com.booking.bookify.exceptions.ResourceNotFoundException;
 import com.booking.bookify.repositories.HotelRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;

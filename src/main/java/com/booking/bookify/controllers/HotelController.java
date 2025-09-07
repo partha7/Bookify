@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+@RestController
 @RequestMapping("/admin/hotel")
 @RequiredArgsConstructor
 public class HotelController {
@@ -33,7 +33,7 @@ public class HotelController {
         return ResponseEntity.ok(hotel);
     }
 
-    @DeleteMapping("/hotelId")
+    @DeleteMapping("/{hotelId}")
     public ResponseEntity<Void> deleteHotel(@PathVariable Long hotelId) {
          hotelService.deleteHotelById(hotelId);
         return ResponseEntity.noContent().build();
